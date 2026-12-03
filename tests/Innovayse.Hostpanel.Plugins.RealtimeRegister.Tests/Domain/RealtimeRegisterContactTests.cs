@@ -71,12 +71,18 @@ public sealed class RealtimeRegisterContactTests
     [Fact]
     public void TryFrom_StructuredPhone_IsFormattedFromItsParts()
     {
-        var contact = FakeContacts.Host() with { Phone = "+374 10 123456", PhoneNumber = RegistrarPhone.Create(374, "10123456") };
+        var contact = FakeContacts.Host() with
+        {
+            Phone = "+374 10 123456",
+            PhoneNumber = RegistrarPhone.Create(374, "10123456"),
+        };
 
         Assert.Equal("+374.10123456", RealtimeRegisterContact.TryFrom(contact)?.Voice);
     }
 
-    /// <summary>Without parts the text is read as before: with the dot it is accepted, without it the contact is refused.</summary>
+    /// <summary>
+    /// Without parts the text is read as before: with the dot it is accepted, without it the contact is refused.
+    /// </summary>
     [Fact]
     public void TryFrom_NoStructuredPhone_FallsBackToTheText()
     {
@@ -84,7 +90,10 @@ public sealed class RealtimeRegisterContactTests
         Assert.Null(RealtimeRegisterContact.TryFrom(FakeContacts.Host() with { Phone = "+15550100" }));
     }
 
-    /// <summary>Every number in parts fits the API: the longest E.164 number, 15 digits, is exactly the 17 characters it accepts.</summary>
+    /// <summary>
+    /// Every number in parts fits the API: the longest E.164 number, 15 digits, is exactly the 17 characters it
+    /// accepts.
+    /// </summary>
     [Fact]
     public void FromParts_LongestE164Number_FitsTheApi()
     {

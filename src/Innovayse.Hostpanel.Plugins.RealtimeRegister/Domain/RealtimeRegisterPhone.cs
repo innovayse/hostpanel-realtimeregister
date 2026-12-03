@@ -4,7 +4,8 @@ namespace Innovayse.Hostpanel.Plugins.RealtimeRegister.Domain;
 
 /// <summary>
 /// The phone format of the API: a plus, the country calling code, a dot and the subscriber number, such as
-/// <c>+31.384530759</c>, 4 to 17 characters. A host that sends the number in parts (<see cref="RegistrarContact.PhoneNumber"/>)
+/// <c>+31.384530759</c>, 4 to 17 characters. A host that sends the number in parts
+/// (<see cref="RegistrarContact.PhoneNumber"/>)
 /// is formatted from them; otherwise the country calling code cannot be told apart from the number in the text without
 /// the dot, so only a text phone that already carries the dot is accepted.
 /// </summary>
@@ -22,7 +23,10 @@ internal static class RealtimeRegisterPhone
     /// <summary>The characters a user may type inside the subscriber number, which are dropped.</summary>
     private static readonly char[] Separators = [' ', '-', '(', ')'];
 
-    /// <summary>Puts the phone of a contact in the format of the API, from its parts when the host sent them and from its text otherwise.</summary>
+    /// <summary>
+    /// Puts the phone of a contact in the format of the API, from its parts when the host sent them and from its text
+    /// otherwise.
+    /// </summary>
     /// <param name="contact">The contact. Personal data: its phone is never written anywhere.</param>
     /// <returns>The phone as <c>+CC.NNNN</c>, or null when it cannot be put in the format of the API.</returns>
     public static string? From(RegistrarContact contact)

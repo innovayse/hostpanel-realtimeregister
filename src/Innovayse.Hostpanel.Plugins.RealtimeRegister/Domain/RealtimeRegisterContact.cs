@@ -63,7 +63,8 @@ internal sealed record RealtimeRegisterContact(
     /// <param name="contact">The contact. Personal data: it is read here and never written anywhere.</param>
     /// <returns>
     /// The contact, or null when a required field is missing or too long, the country is not two letters, the e-mail is
-    /// shorter than six characters, or the phone cannot be put in the API's format: from its parts when the host sent them,
+    /// shorter than six characters, or the phone cannot be put in the API's format: from its parts when the host sent
+    /// them,
     /// otherwise from its text, which must already carry the dot.
     /// </returns>
     public static RealtimeRegisterContact? TryFrom(RegistrarContact contact)

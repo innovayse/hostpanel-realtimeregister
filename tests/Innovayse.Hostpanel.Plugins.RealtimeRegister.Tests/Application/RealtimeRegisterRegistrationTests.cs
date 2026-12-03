@@ -256,7 +256,8 @@ public sealed class RealtimeRegisterRegistrationTests
     public async Task RegisterAsync_ContactAnswerLost_RetryReusesTheContactAndRegistersOnce()
     {
         var harness = new RealtimeRegisterHarness();
-        harness.Server.LoseAnswerWhen = request => request.Method == HttpMethod.Post && request.Path.Contains("/contacts/");
+        harness.Server.LoseAnswerWhen = request =>
+            request.Method == HttpMethod.Post && request.Path.Contains("/contacts/");
 
         await Assert.ThrowsAsync<RealtimeRegisterUnavailableException>(
             () => harness.Plugin.RegisterAsync(harness.RegistrationOf(Name), CancellationToken.None));
@@ -264,7 +265,7 @@ public sealed class RealtimeRegisterRegistrationTests
         var retry = await harness.Plugin.RegisterAsync(harness.RegistrationOf(Name), CancellationToken.None);
 
         Assert.Equal(PanelOperationOutcome.Succeeded, retry.Outcome);
-        Assert.Single(harness.Server.Contacts);
+        Assert.Single(harness.Server.Contacts.Keys, handle => handle != RealtimeRegisterHarness.RegistrantHandle);
         Assert.Equal(1, harness.Server.Count(HttpMethod.Post, RegisterPath));
     }
 
@@ -278,13 +279,19 @@ public sealed class RealtimeRegisterRegistrationTests
         var harness = new RealtimeRegisterHarness();
         var context = harness.RegistrationOf(Name) with
         {
-            Contact = FakeContacts.Host() with { Phone = "+374 10 123456", PhoneNumber = RegistrarPhone.Create(374, "10123456") },
+            Contact = FakeContacts.Host() with
+            {
+                Phone = "+374 10 123456",
+                PhoneNumber = RegistrarPhone.Create(374, "10123456"),
+            },
         };
 
         var result = await harness.Plugin.RegisterAsync(context, CancellationToken.None);
 
         Assert.Equal(PanelOperationOutcome.Succeeded, result.Outcome);
-        var contact = Assert.Single(harness.Server.Contacts.Values);
+        var contact = Assert.Single(
+            harness.Server.Contacts,
+            held => held.Key != RealtimeRegisterHarness.RegistrantHandle).Value;
         Assert.Equal("+374.10123456", contact["voice"]?.GetValue<string>());
     }
 }

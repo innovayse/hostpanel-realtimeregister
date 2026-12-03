@@ -88,7 +88,10 @@ public sealed class PluginManifestTests
         Assert.False(typeof(IRegistrarBalancePlugin).IsAssignableFrom(plugin));
     }
 
-    /// <summary>The plugin uses members of the SDK 3.19.0 contract (<c>RegistrarContact.PhoneNumber</c>, <c>RegistrarPhone</c>), so it asks for a host that carries them.</summary>
+    /// <summary>
+    /// The plugin uses members of the SDK 3.19.0 contract (<c>RegistrarContact.PhoneNumber</c>, <c>RegistrarPhone</c>),
+    /// so it asks for a host that carries them.
+    /// </summary>
     [Fact]
     public void Manifest_AsksForAHostThatKnowsTheMembers()
     {
