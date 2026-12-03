@@ -1,0 +1,77 @@
+{
+  "manifestVersion": 2,
+  "id": "realtimeregister",
+  "name": "Realtime Register",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Domain registrar through the Realtime Register REST API: availability, registration, transfer in, renewal, nameservers, lock, privacy, authorization code, contacts and DNS records.",
+  "type": "Registrar",
+  "category": "Domain Registrars",
+  "color": "#0b5cab",
+  "tags": ["domains", "registrar", "realtimeregister", "dns"],
+  "entryPoint": "Innovayse.Hostpanel.Plugins.RealtimeRegister.Application.RealtimeRegisterRegistrarPlugin",
+  "sdkVersion": "1.0",
+  "license": "Proprietary",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-realtimeregister#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-realtimeregister/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Domain Registrars",
+  "capabilities": ["registrarOperations"],
+  "settings": [
+    {
+      "key": "customer_handle",
+      "connectionRole": "accountName",
+      "label": "setting.customer",
+      "type": "text",
+      "required": true,
+      "description": "setting.customer.help",
+      "placeholder": "examplecustomer"
+    },
+    {
+      "key": "api_key",
+      "connectionRole": "apiKey",
+      "label": "setting.apiKey",
+      "type": "secret",
+      "required": true,
+      "description": "setting.apiKey.help"
+    },
+    {
+      "key": "test_mode",
+      "connectionRole": "testMode",
+      "label": "setting.testMode",
+      "type": "boolean",
+      "required": false,
+      "description": "setting.testMode.help",
+      "default": "false"
+    }
+  ],
+  "locales": {
+    "en": {
+      "setting.customer": "Customer handle",
+      "setting.customer.help": "The handle of the Realtime Register customer account the domains and contacts are kept under, 3 to 40 letters, digits or the characters - _ @ and dot.",
+      "setting.apiKey": "API key",
+      "setting.apiKey.help": "An API key made on the profile page of the Realtime Register portal. Use a key of the OT&E test environment while test mode is on. It is stored encrypted and never shown again.",
+      "setting.testMode": "Test mode",
+      "setting.testMode.help": "Use the Realtime Register OT&E test environment, where no real domain is registered. In this mode the production API is never called, and with the mode off the OT&E API is never called."
+    },
+    "ru": {
+      "setting.customer": "Идентификатор клиента",
+      "setting.customer.help": "Идентификатор (handle) клиентского аккаунта Realtime Register, в котором хранятся домены и контакты: от 3 до 40 латинских букв, цифр или символов - _ @ и точки.",
+      "setting.apiKey": "Ключ API",
+      "setting.apiKey.help": "Ключ API, созданный на странице профиля в портале Realtime Register. Пока включён тестовый режим, используйте ключ тестовой среды OT&E. Хранится в зашифрованном виде и больше не показывается.",
+      "setting.testMode": "Тестовый режим",
+      "setting.testMode.help": "Использовать тестовую среду Realtime Register OT&E, где настоящие домены не регистрируются. В этом режиме рабочий API не вызывается никогда, а при выключенном режиме никогда не вызывается API OT&E."
+    },
+    "hy": {
+      "setting.customer": "Հաճախորդի նույնացուցիչ",
+      "setting.customer.help": "Realtime Register-ի հաճախորդի հաշվի նույնացուցիչը (handle), որտեղ պահվում են դոմեններն ու կոնտակտները՝ 3-ից 40 լատինական տառ, թվանշան կամ - _ @ և կետ նշաններ։",
+      "setting.apiKey": "API բանալի",
+      "setting.apiKey.help": "API բանալի, որը ստեղծվել է Realtime Register պորտալի պրոֆիլի էջում։ Թեստային ռեժիմի ընթացքում օգտագործեք OT&E թեստային միջավայրի բանալի։ Պահվում է գաղտնագրված և այլևս չի ցուցադրվում։",
+      "setting.testMode": "Թեստային ռեժիմ",
+      "setting.testMode.help": "Օգտագործել Realtime Register-ի OT&E թեստային միջավայրը, որտեղ իրական դոմեններ չեն գրանցվում։ Այս ռեժիմում արտադրական API-ն երբեք չի կանչվում, իսկ անջատված ռեժիմում երբեք չի կանչվում OT&E API-ն։"
+    }
+  }
+}
