@@ -4,7 +4,14 @@ All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-04
+
+### Added
+
+- The listing icon: the official Realtime Register logo from the vendor's website, shipped as `assets/icon.svg` and named
+  by `icon` in `plugin.json`, so the marketplace and the admin show it instead of the colour block.
+
+## [1.0.0]
 
 ### Changed
 
@@ -13,8 +20,6 @@ All notable changes to this plugin are documented here. The format follows
 - A contact's phone is formatted from the parts the host sends (`RegistrarContact.PhoneNumber`, `Hostpanel.Sdk`
   3.19.0, host 0.12.0), so a number the user typed without the dot after the country calling code is accepted. A host that
   sends no parts gets the earlier behaviour: the text must already be `+CC.NNNN`, otherwise the contact is refused.
-
-## [1.0.0]
 
 ### Added
 
