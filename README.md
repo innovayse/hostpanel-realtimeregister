@@ -141,5 +141,6 @@ dotnet build -p:NuGetAudit=false
 dotnet test --no-build
 ```
 
-Read `rules/` before changing anything. Releases are described in `rules/plugin.md`. The marketplace icon, cover and
-screenshots are not in the repository yet; the package holds the assembly, the manifest and the changelog.
+Read `rules/` before changing anything. Releases are described in `rules/plugin.md`. The marketplace icon is the
+official Realtime Register mark (`assets/icon.svg`); the cover and screenshots are not in the repository yet, so the
+package holds the assembly, the manifest, the changelog and the icon.
